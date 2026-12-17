@@ -1,12 +1,18 @@
 import json
 import requests
 import os
+import pathlib
 from datetime import datetime
 from dotenv import load_dotenv
 
-load_dotenv("/home/james-warren/Projects/Vektasafe Projects/octio/.env")
+BASE = pathlib.Path(__file__).resolve().parent
+load_dotenv(BASE / ".env")
 
-API_KEY = os.getenv("OPENROUTER_API_KEY").strip('"')
+API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip('"')
+if not API_KEY:
+    raise RuntimeError(
+        "OPENROUTER_API_KEY is not set. Add it to the project .env file or environment."
+    )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "google/gemma-3-27b-it"
 
@@ -69,7 +75,7 @@ def correlate_with_gemma(indicators, incidents):
         "indicators": inc["indicators"]
     } for inc in incidents], indent=2)
 
-    prompt = f"""You are a threat intelligence analyst for OCTIO, a Web3 security system.
+    prompt = f"""    You are a threat intelligence analyst. These indicators are AI-generated advisory data only; they are not validator-confirmed PhishGuard reports.
 
 Below are CURRENT threat indicators detected by the OCTIO monitoring layer:
 {indicators_summary}
@@ -111,7 +117,7 @@ Respond in JSON only:
     return json.loads(content.strip())
 
 def run_correlation():
-    with open("/home/james-warren/Projects/Vektasafe Projects/octio/registry.json") as f:
+    with open(BASE / "registry.json") as f:
         registry_data = json.load(f)
 
     indicators = list(registry_data["indicators"].values())
@@ -152,7 +158,7 @@ def run_correlation():
         "documented_incidents": DOCUMENTED_INCIDENTS
     }
 
-    with open("/home/james-warren/Projects/Vektasafe Projects/octio/correlation.json", "w") as f:
+    with open(BASE / "correlation.json", "w") as f:
         json.dump(output, f, indent=2)
 
     print(f"\nCorrelation report saved to correlation.json")

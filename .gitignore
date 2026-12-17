@@ -10,3 +10,8 @@ foundry/out/
 foundry/cache/
 foundry/lib/
 foundry/broadcast/
+node_modules/
+artifacts/
+cache/
+coverage/
+__pycache__/

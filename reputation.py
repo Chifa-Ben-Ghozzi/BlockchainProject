@@ -2,7 +2,7 @@ import json
 import pathlib
 from datetime import datetime, timezone
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 
 SEVERITY_SCORE = {"LOW": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
 CONFIDENCE_SCORE = {"LOW": 1, "MEDIUM": 2, "HIGH": 3}
@@ -36,7 +36,7 @@ def calculate_score(record):
 
 def get_reputation_label(score):
     if score >= 80:
-        return "CONFIRMED_THREAT"
+        return "VERY_HIGH_ADVISORY"
     elif score >= 50:
         return "HIGH_RISK"
     elif score >= 25:
@@ -124,13 +124,15 @@ def update_reputation():
         print(f"First seen: {record['first_seen'][:10]} | Last seen: {record['last_seen'][:10]}")
         print()
 
-    confirmed = sum(1 for r in reputation.values() if r["label"] == "CONFIRMED_THREAT")
+    very_high_advisory = sum(
+        1 for r in reputation.values() if r["label"] == "VERY_HIGH_ADVISORY"
+    )
     high_risk = sum(1 for r in reputation.values() if r["label"] == "HIGH_RISK")
     suspicious = sum(1 for r in reputation.values() if r["label"] == "SUSPICIOUS")
 
     print("-" * 80)
     print(f"Total domains tracked: {len(reputation)}")
-    print(f"CONFIRMED_THREAT: {confirmed}")
+    print(f"VERY_HIGH_ADVISORY: {very_high_advisory}")
     print(f"HIGH_RISK:        {high_risk}")
     print(f"SUSPICIOUS:       {suspicious}")
 

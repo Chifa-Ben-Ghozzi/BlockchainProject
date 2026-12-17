@@ -1,126 +1,62 @@
 [
   {
-    "url": "https://s4w.in/roblox-com-users-9696597261-profile",
-    "target_hash": "5983f76c379a6b245eca3744a533b0538c55d68a3c052cd9bfc7139cdd3652c6",
-    "timestamp": "2026-05-20T01:19:45.723632+00:00",
-    "gemma_analysis": {
-      "is_threat": true,
-      "threat_type": "PHISHING",
-      "severity": "MEDIUM",
-      "target": "Roblox",
-      "reasoning": "The URL uses a shortened link (s4w.in) and attempts to mimic a Roblox user profile URL, potentially leading users to a fake login page to steal their account credentials."
-    },
-    "virustotal": {
-      "found": true,
-      "malicious": 16,
-      "suspicious": 1,
-      "harmless": 48,
-      "undetected": 27,
-      "reputation": 0,
-      "categories": [
-        "advice",
-        "shopping",
-        "phishing and fraud"
-      ],
-      "vt_verdict": "MALICIOUS"
-    },
-    "confidence": "HIGH",
-    "confidence_reason": "Gemma 4 and VirusTotal both flag as malicious"
-  },
-  {
-    "url": "https://www.roblox.et/users/1336597261/profile",
-    "target_hash": "8d146aa1d23ac1440232c613a9f3d11cb2423b9aa144c912fa1ad103618efe99",
-    "timestamp": "2026-05-20T01:19:53.989147+00:00",
-    "gemma_analysis": {
-      "is_threat": true,
-      "threat_type": "PHISHING",
-      "severity": "MEDIUM",
-      "target": "Roblox",
-      "reasoning": "The URL uses a 'roblox.et' domain which is a known trick to mimic the legitimate 'roblox.com' domain and likely attempts to steal Roblox account credentials or linked cryptocurrency assets."
-    },
-    "virustotal": {
-      "found": true,
-      "malicious": 19,
-      "suspicious": 0,
-      "harmless": 41,
-      "undetected": 32,
-      "reputation": 0,
-      "categories": [],
-      "vt_verdict": "MALICIOUS"
-    },
-    "confidence": "HIGH",
-    "confidence_reason": "Gemma 4 and VirusTotal both flag as malicious"
-  },
-  {
-    "url": "http://www.apex-bet365.com/",
-    "target_hash": "08a0f97d12cf4523fbfd68cacdffbfa5e233db133dcd8f3f4cb60030cd04c8a5",
-    "timestamp": "2026-05-20T01:19:57.907459+00:00",
-    "gemma_analysis": {
-      "is_threat": true,
-      "threat_type": "PHISHING",
-      "severity": "MEDIUM",
-      "target": "bet365",
-      "reasoning": "The URL attempts to mimic the legitimate Bet365 domain (bet365.com) but uses a misspelled domain (apex-bet365.com) and a non-HTTPS connection, suggesting a phishing attempt to steal login credentials or financial information."
-    },
-    "virustotal": {
-      "found": true,
-      "malicious": 15,
-      "suspicious": 1,
-      "harmless": 45,
-      "undetected": 31,
-      "reputation": 0,
-      "categories": [],
-      "vt_verdict": "MALICIOUS"
-    },
-    "confidence": "HIGH",
-    "confidence_reason": "Gemma 4 and VirusTotal both flag as malicious"
-  },
-  {
-    "url": "https://lnk.ink/www.robIox.com.users-8137420814-profile",
-    "target_hash": "d5328ededdd1c2da18a8a28f17c695e0977f1fab32b111972ac284beba26711c",
-    "timestamp": "2026-05-20T01:20:16.957940+00:00",
+    "url": "https://signin.broker/E.2s-8W0iYO7mg0g?/link?url=d42cf86bz535433d4918f6725dca3821r_348756293",
+    "target_hash": "62adeb3b3ca0edfdce91005e64bc5e76ac7b82c87edcf72ae78b8cf96b5fcf44",
+    "timestamp": "2026-12-17T17:53:40.673273+00:00",
     "gemma_analysis": {
       "is_threat": true,
       "threat_type": "PHISHING",
       "severity": "HIGH",
-      "target": "Roblox",
-      "reasoning": "The URL uses a link shortener (lnk.ink) and a suspicious subdomain ('users-8137420814-profile') combined with a misspelled domain ('robIox.com') which strongly indicates a phishing attempt to steal Roblox account credentials, potentially used for NFT or virtual currency fraud."
-    },
-    "virustotal": {
-      "found": true,
-      "malicious": 14,
-      "suspicious": 0,
-      "harmless": 49,
-      "undetected": 29,
-      "reputation": 0,
-      "categories": [],
-      "vt_verdict": "MALICIOUS"
-    },
-    "confidence": "HIGH",
-    "confidence_reason": "Gemma 4 and VirusTotal both flag as malicious"
+      "target": "Generic Cryptocurrency/Wallet Provider",
+      "reasoning": "The URL uses a suspicious domain ('signin.broker') combined with a long, random string and a 'link?url=' parameter, typical of phishing attempts designed to redirect users to a fake login page to steal credentials."
+    }
   },
   {
-    "url": "https://robloxc.com.es/users/570224686/profile",
-    "target_hash": "a7e69eb61a1fa44f9102a549d158f6fb4b02424e87d11a8670b2e633d82b8c41",
-    "timestamp": "2026-05-20T01:20:23.054754+00:00",
+    "url": "https://wwwhg1717.com/index.html",
+    "target_hash": "60cbfffc8838bd9ec148ae65cf8bf1dc61b2cf359e73429c045b20c911f25d09",
+    "timestamp": "2026-12-17T17:53:44.574310+00:00",
+    "gemma_analysis": {
+      "is_threat": true,
+      "threat_type": "PHISHING",
+      "severity": "HIGH",
+      "target": "MetaMask",
+      "reasoning": "The URL uses 'wwwhg1717' which is designed to visually resemble 'www.metamask.io' and redirects to a page displaying a fake MetaMask login page designed to steal seed phrases."
+    }
+  },
+  {
+    "url": "https://m365-uni-jena.de/app/UWTbFR8b7CmAXYMFXwwwdK",
+    "target_hash": "41b8647af13e5f5495d6e6f7cc62d235f6cf1ba69c9ef41fb061147931cd5f95",
+    "timestamp": "2026-12-17T17:53:48.837131+00:00",
+    "gemma_analysis": {
+      "is_threat": true,
+      "threat_type": "PHISHING",
+      "severity": "HIGH",
+      "target": "Microsoft 365",
+      "reasoning": "The URL uses a subdomain (m365-uni-jena.de) and a random string (UWTbFR8b7CmAXYMFXwwwdK) instead of a legitimate Microsoft login path, strongly indicating a phishing attempt to steal credentials."
+    }
+  },
+  {
+    "url": "http://whatsapp.my.canvasite.cn/",
+    "target_hash": "10855942a10f375c08b82f52a9496e97643fe377345477cee1941002f0b90075",
+    "timestamp": "2026-12-17T17:53:52.292748+00:00",
     "gemma_analysis": {
       "is_threat": true,
       "threat_type": "PHISHING",
       "severity": "MEDIUM",
-      "target": "Roblox",
-      "reasoning": "The URL uses a domain (robloxc.com.es) that imitates the legitimate Roblox domain (roblox.com) and attempts to appear as a Roblox profile page, which is a common tactic used in phishing attacks to steal account credentials."
-    },
-    "virustotal": {
-      "found": true,
-      "malicious": 16,
-      "suspicious": 1,
-      "harmless": 45,
-      "undetected": 30,
-      "reputation": -7,
-      "categories": [],
-      "vt_verdict": "MALICIOUS"
-    },
-    "confidence": "HIGH",
-    "confidence_reason": "Gemma 4 and VirusTotal both flag as malicious"
+      "target": "WhatsApp",
+      "reasoning": "The URL attempts to mimic WhatsApp through the 'whatsapp' subdomain and uses a free website builder (canvasite.cn) which is a common tactic for creating deceptive phishing pages."
+    }
+  },
+  {
+    "url": "https://undianshopee2024.blogspot.com/?m=1",
+    "target_hash": "7240e8ed3605fb59893ed94ba43239355de71e5ffb85a161409bf9689865b11f",
+    "timestamp": "2026-12-17T17:53:57.966435+00:00",
+    "gemma_analysis": {
+      "is_threat": true,
+      "threat_type": "PHISHING",
+      "severity": "MEDIUM",
+      "target": "Shopee",
+      "reasoning": "The URL uses a blogspot subdomain mimicking a Shopee promotion ('undianshopee2024') which is a common tactic to lure users into a phishing site to steal credentials or personal information."
+    }
   }
 ]

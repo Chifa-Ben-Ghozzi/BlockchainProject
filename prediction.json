@@ -1,48 +1,47 @@
 {
-  "timestamp": "2026-05-21T00:57:03.873924+00:00",
-  "domains_analysed": 8,
-  "protocols_analysed": 3,
+  "timestamp": "2026-12-17T18:13:27.484011+00:00",
+  "domains_analysed": 10,
+  "protocols_analysed": 5,
   "prediction": {
-    "threat_level": "CRITICAL",
+    "threat_level": "HIGH",
     "escalating_campaigns": [
       {
-        "campaign": "Google/Gmail Phishing & Credential Harvesting",
-        "evidence": "The 'Google/Gmail' protocol has a 'CRITICAL' risk rating with the highest 'max_reputation_score' (306.0) and 3 domains flagged. 'ecortbabylon.site' (CONFIRMED_THREAT, score 306) is likely a central component of this, alongside 'live-join-gooqle-meet.4-c4.com' and potentially others impersonating google.",
+        "campaign": "Phishing campaign impersonating popular streaming services",
+        "evidence": "The domain 'auth-netfliix-mov.vercel.app' has a very high score (86) and is labeled 'CONFIRMED_THREAT' with HIGH severity, alongside a high VT malicious detection rate (36). The similarity to legitimate URLs suggests a phishing attempt.",
         "peak_window": "24h",
         "confidence": "HIGH"
       },
       {
-        "campaign": "Babylon Chain/Ledger Focused Phishing",
-        "evidence": "Both Babylon Chain and Ledger have a 'HIGH' risk rating tied to a single domain with a confirmed threat level and a high reputation score.  The similarity in scores suggests a coordinated attack, potentially leveraging a shared infrastructure or playbook.",
+        "campaign": "Generic cryptocurrency wallet phishing targeting unsuspecting users",
+        "evidence": "Multiple domains ('www.j62n.vip', 'praadconsulting.com', 'www.robiox.com.py', 'cloudappleid.sviluppo.host') all classified as HIGH_RISK or CONFIRMED_THREAT, indicates a widespread phishing attempt.",
         "peak_window": "48h",
         "confidence": "MEDIUM"
       }
     ],
     "predicted_next_targets": [
       {
-        "target": "Microsoft/Outlook",
-        "reasoning": "Given the success of Google/Gmail impersonation, attackers will likely expand to other major email providers. Microsoft/Outlook is a logical next step due to its large user base and common use in enterprise environments.",
+        "target": "Major Cryptocurrency Exchanges",
+        "reasoning": "The presence of 'Generic Cryptocurrency/Wallet' as a targeted protocol, and the high scores of existing phishing campaigns, suggest attackers are attempting to gather credentials that can be used to access exchange accounts. The low risk rating doesn't preclude a potential high-impact attack focusing on credential harvesting.",
         "risk": "CRITICAL"
       },
       {
-        "target": "MetaMask",
-        "reasoning": "MetaMask is a core infrastructure piece for many DeFi users and a frequent target of phishing attacks, and its popularity provides a wide attack surface.",
+        "target": "Discord servers focused on blue-chip NFTs",
+        "reasoning": "Attackers often target communities surrounding high-value assets. \"www.robiox.com.py\" has a malicious label and represents a potential entry point into such communities by distributing malicious links.",
         "risk": "HIGH"
       }
     ],
-    "dominant_attack_vector": "Phishing via URL impersonation, leveraging lookalike domains to steal user credentials and seed phrases. Focus seems to be on impersonating login pages and popular services like Google Meet.",
+    "dominant_attack_vector": "Phishing attacks leveraging URL spoofing and leveraging free web hosting platforms to mimic legitimate sites. Targeting stolen credentials is a key component of this.",
     "early_warning_signals": [
-      "High reputation scores for newly observed domains (particularly over 60)",
-      "Domains containing misspellings or subtle character replacements of popular brands (e.g., 'gooqle' instead of 'google', 'netfliix' instead of 'netflix')",
-      "A concentration of malicious activity targeting a single protocol or platform (Google/Gmail)",
-      "Multiple domains sharing similar infrastructure or hosting providers (indicated by similar 'first_seen' and 'last_seen' timestamps)"
+      "High volume of newly registered domains (first_seen: 2026-05-20, 2026-12-17) across various platforms.",
+      "Domains employing slight variations of popular brands (e.g., netfliix instead of netflix).",
+      "High VT malicious scores associated with domains flagged 'CONFIRMED_THREAT'.",
+      "Presence of domains using free web hosting services (vercel.app, blogspot.com, canvasite.cn) to distribute phishing links."
     ],
     "recommended_actions": [
-      "Immediately alert users about the ongoing Google/Gmail phishing campaign, detailing the tactics used and providing links to legitimate login pages.",
-      "Implement enhanced domain name protection measures, actively monitoring for and blocking newly registered domains that closely resemble your brand.",
-      "Deploy browser extension warnings for users attempting to access known malicious or suspicious domains.",
-      "Increase user education regarding phishing attacks, emphasizing the importance of verifying URLs and being wary of unsolicited communications."
+      "Implement enhanced phishing detection rules specifically targeting domains with similar names to popular Web3 services and cryptocurrency platforms.",
+      "Educate users on identifying phishing attempts and verifying URL legitimacy (checking SSL certificates, carefully examining domain names).",
+      "Monitor for unusual login attempts and account activity."
     ],
-    "analyst_advisory": "The current threat landscape demonstrates a rapid escalation in phishing campaigns targeting high-value protocols and platforms. Attackers are demonstrating sophistication in domain name spoofing and a willingness to rapidly adapt their tactics. Proactive threat intelligence and user education are crucial for mitigating risk. Monitor closely for new domain registrations and anomalous network activity."
+    "analyst_advisory": "The current threat landscape indicates an aggressive phishing campaign targeting credential harvesting. Focus on strengthening user education and employing advanced phishing detection mechanisms. We anticipate an increase in attacks impersonating a broader range of Web3 services and platforms. Proactive mitigation and vigilant monitoring are vital to minimizing potential damage."
   }
 }

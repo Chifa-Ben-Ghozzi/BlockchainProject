@@ -5,10 +5,14 @@ import pathlib
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 load_dotenv(BASE / ".env")
 
-API_KEY = os.getenv("OPENROUTER_API_KEY").strip('"')
+API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip('"')
+if not API_KEY:
+    raise RuntimeError(
+        "OPENROUTER_API_KEY is not set. Add it to the project .env file or environment."
+    )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "google/gemma-3-27b-it"
 
@@ -39,7 +43,9 @@ def build_context(reputation, profiles):
             "protocol": protocol,
             "risk_rating": record["risk_rating"],
             "total_threats": record["total_threats"],
-            "confirmed_threats": record["confirmed_threats"],
+            "very_high_advisory": record.get(
+                "very_high_advisory", record.get("confirmed_threats", 0)
+            ),
             "high_risk": record["high_risk"],
             "max_reputation_score": record["max_reputation_score"],
             "domains_flagged": len(record["domains"])

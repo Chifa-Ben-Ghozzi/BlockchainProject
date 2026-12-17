@@ -5,10 +5,14 @@ import requests
 import time
 from dotenv import load_dotenv
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 load_dotenv(BASE / ".env")
 
-VT_API_KEY = os.getenv("VIRUSTOTAL_API_KEY").strip('"')
+VT_API_KEY = os.getenv("VIRUSTOTAL_API_KEY", "").strip('"')
+if not VT_API_KEY:
+    raise RuntimeError(
+        "VIRUSTOTAL_API_KEY is not set. Add it to the project .env file or environment."
+    )
 VT_URL = "https://www.virustotal.com/api/v3/domains/{domain}"
 
 def extract_domain(url):
@@ -65,7 +69,7 @@ def enrich_indicators():
     with open(indicators_path) as f:
         indicators = json.load(f)
 
-    print("\n=== OCTIO DNS Monitor -- VirusTotal Enrichment ===")
+    print("\n=== OCTIO DNS Monitor -- VirusTotal Advisory Enrichment ===")
     print(f"Enriching {len(indicators)} indicators...\n")
 
     enriched = []

@@ -6,10 +6,14 @@ from datetime import datetime, timezone
 from dotenv import load_dotenv
 from eth_hash.auto import keccak
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 load_dotenv(BASE / ".env")
 
-API_KEY = os.getenv("OPENROUTER_API_KEY").strip('"')
+API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip('"')
+if not API_KEY:
+    raise RuntimeError(
+        "OPENROUTER_API_KEY is not set. Add it to the project .env file or environment."
+    )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "google/gemma-3-27b-it"
 

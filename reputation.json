@@ -83,5 +83,90 @@
     ],
     "score": 86.0,
     "label": "CONFIRMED_THREAT"
+  },
+  "signin.broker": {
+    "domain": "signin.broker",
+    "first_seen": "2026-12-17T17:57:18.953647+00:00",
+    "last_seen": "2026-12-17T17:57:18.953647+00:00",
+    "times_flagged": 1,
+    "total_vt_malicious": 0,
+    "highest_severity": "HIGH",
+    "highest_confidence": "LOW",
+    "threat_types": [
+      "PHISHING"
+    ],
+    "urls_seen": [
+      "https://signin.broker/E.2s-8W0iYO7mg0g?/link?url=d42cf86bz535433d4918f6725dca3821r_348756293"
+    ],
+    "score": 30.0,
+    "label": "SUSPICIOUS"
+  },
+  "wwwhg1717.com": {
+    "domain": "wwwhg1717.com",
+    "first_seen": "2026-12-17T17:57:18.953647+00:00",
+    "last_seen": "2026-12-17T17:57:18.953647+00:00",
+    "times_flagged": 1,
+    "total_vt_malicious": 0,
+    "highest_severity": "HIGH",
+    "highest_confidence": "LOW",
+    "threat_types": [
+      "PHISHING"
+    ],
+    "urls_seen": [
+      "https://wwwhg1717.com/index.html"
+    ],
+    "score": 30.0,
+    "label": "SUSPICIOUS"
+  },
+  "m365-uni-jena.de": {
+    "domain": "m365-uni-jena.de",
+    "first_seen": "2026-12-17T17:57:18.953647+00:00",
+    "last_seen": "2026-12-17T17:57:18.953647+00:00",
+    "times_flagged": 1,
+    "total_vt_malicious": 0,
+    "highest_severity": "HIGH",
+    "highest_confidence": "LOW",
+    "threat_types": [
+      "PHISHING"
+    ],
+    "urls_seen": [
+      "https://m365-uni-jena.de/app/UWTbFR8b7CmAXYMFXwwwdK"
+    ],
+    "score": 30.0,
+    "label": "SUSPICIOUS"
+  },
+  "whatsapp.my.canvasite.cn": {
+    "domain": "whatsapp.my.canvasite.cn",
+    "first_seen": "2026-12-17T17:57:18.953647+00:00",
+    "last_seen": "2026-12-17T17:57:18.953647+00:00",
+    "times_flagged": 1,
+    "total_vt_malicious": 0,
+    "highest_severity": "MEDIUM",
+    "highest_confidence": "LOW",
+    "threat_types": [
+      "PHISHING"
+    ],
+    "urls_seen": [
+      "http://whatsapp.my.canvasite.cn/"
+    ],
+    "score": 25.0,
+    "label": "SUSPICIOUS"
+  },
+  "undianshopee2024.blogspot.com": {
+    "domain": "undianshopee2024.blogspot.com",
+    "first_seen": "2026-12-17T17:57:18.953647+00:00",
+    "last_seen": "2026-12-17T17:57:18.953647+00:00",
+    "times_flagged": 1,
+    "total_vt_malicious": 0,
+    "highest_severity": "MEDIUM",
+    "highest_confidence": "LOW",
+    "threat_types": [
+      "PHISHING"
+    ],
+    "urls_seen": [
+      "https://undianshopee2024.blogspot.com/?m=1"
+    ],
+    "score": 25.0,
+    "label": "SUSPICIOUS"
   }
 }

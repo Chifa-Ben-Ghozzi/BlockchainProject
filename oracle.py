@@ -6,10 +6,14 @@ from datetime import datetime, timezone
 from dotenv import load_dotenv
 from eth_hash.auto import keccak
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 load_dotenv(BASE / ".env")
 
-API_KEY = os.getenv("OPENROUTER_API_KEY").strip('"')
+API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip('"')
+if not API_KEY:
+    raise RuntimeError(
+        "OPENROUTER_API_KEY is not set. Add it to the project .env file or environment."
+    )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "google/gemma-3-27b-it"
 
@@ -32,6 +36,7 @@ def query_registry(target, registry):
         ind = registry[target_hash]
         return {
             "flagged": True,
+            "advisory_only": True,
             "target_hash": target_hash,
             "severity": ind["severity"],
             "indicator_type": ind["indicator_type"],
@@ -40,6 +45,7 @@ def query_registry(target, registry):
         }
     return {
         "flagged": False,
+        "advisory_only": True,
         "target_hash": target_hash,
         "severity": None,
         "indicator_type": None,
@@ -52,7 +58,7 @@ def gemma_risk_assessment(target, query_result):
         prompt = f"""You are a DeFi security oracle. A protocol is about to interact with:
 Target: {target}
 
-This target is NOT in the threat registry. Based on the domain or address pattern alone, assess the risk.
+This target has no match in the local advisory dataset. The dataset contains AI-generated advice only; it is not a PhishGuard report or a validator confirmation. Assess the risk based on the domain or address pattern.
 
 Respond in JSON only:
 {{
@@ -64,7 +70,7 @@ Respond in JSON only:
         prompt = f"""You are a DeFi security oracle. A protocol is about to interact with:
 Target: {target}
 
-This target IS in the threat registry:
+This target matches an AI-generated local advisory. It is not a PhishGuard report and is not validator-confirmed:
 - Severity: {query_result["severity"]}
 - Type: {query_result["indicator_type"]}
 - Reasoning: {query_result["reasoning"]}
@@ -116,14 +122,14 @@ def run_oracle(targets):
         result = {
             "target": target,
             "target_hash": query_result["target_hash"],
-            "in_registry": query_result["flagged"],
-            "registry_severity": query_result["severity"],
+            "local_advisory_match": query_result["flagged"],
+            "advisory_severity": query_result["severity"],
             "gemma_assessment": assessment,
             "timestamp": datetime.now(timezone.utc).isoformat()
         }
         results.append(result)
 
-        status = "FLAGGED" if query_result["flagged"] else "NOT IN REGISTRY"
+        status = "LOCAL ADVISORY MATCH" if query_result["flagged"] else "NO LOCAL ADVISORY"
         print(f"  Registry: {status}")
         print(f"  Risk Level: {assessment['risk_level']}")
         print(f"  Recommendation: {assessment['recommendation']}")

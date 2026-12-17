@@ -1,8 +1,11 @@
 import json
 import pathlib
+import os
 from datetime import datetime, timezone
+from dotenv import load_dotenv
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
+load_dotenv(BASE / ".env")
 
 def clear():
     import os
@@ -33,7 +36,11 @@ def section(title):
 def print_system_status(reputation, profiles, prediction, bridge):
     section("SYSTEM STATUS")
     rep_count = len(reputation) if reputation else 0
-    confirmed = sum(1 for r in reputation.values() if r.get("label") == "CONFIRMED_THREAT") if reputation else 0
+    very_high_advisory = sum(
+        1
+        for r in reputation.values()
+        if r.get("label") in {"VERY_HIGH_ADVISORY", "CONFIRMED_THREAT"}
+    ) if reputation else 0
     high_risk = sum(1 for r in reputation.values() if r.get("label") == "HIGH_RISK") if reputation else 0
     prof_count = len(profiles) if profiles else 0
     critical_profs = sum(1 for p in profiles.values() if p.get("risk_rating") == "CRITICAL") if profiles else 0
@@ -41,13 +48,16 @@ def print_system_status(reputation, profiles, prediction, bridge):
     on_chain = bridge[-1]["block"] if bridge else "N/A"
 
     print("  Domains tracked        : " + str(rep_count))
-    print("  CONFIRMED_THREAT       : " + str(confirmed))
+    print("  VERY_HIGH_ADVISORY     : " + str(very_high_advisory))
     print("  HIGH_RISK              : " + str(high_risk))
     print("  Protocols profiled     : " + str(prof_count))
     print("  CRITICAL protocols     : " + str(critical_profs))
     print("  Current threat level   : " + threat_level)
     print("  Last on-chain block    : " + str(on_chain))
-    print("  Contract               : 0xb0F4ae6f47eE001804d933dc8AD4b34969C91A69")
+    print(
+        "  Registry               : "
+        + (os.getenv("THREAT_REGISTRY_ADDRESS") or "not configured")
+    )
     print("  Network                : Sepolia testnet")
 
 def print_reputation(reputation):
@@ -71,14 +81,22 @@ def print_profiles(profiles):
         return
     section("PROTOCOL RISK PROFILES")
     sorted_profiles = sorted(profiles.values(), key=lambda x: x["max_reputation_score"], reverse=True)
-    print("  " + "PROTOCOL".ljust(25) + "RISK".ljust(12) + "THREATS".ljust(10) + "CONFIRMED")
+    print(
+        "  "
+        + "PROTOCOL".ljust(25)
+        + "RISK".ljust(12)
+        + "THREATS".ljust(10)
+        + "VERY HIGH ADVISORY"
+    )
     divider()
     for p in sorted_profiles:
         protocol = p["protocol"][:23].ljust(25)
         risk = p["risk_rating"].ljust(12)
         total = str(p["total_threats"]).ljust(10)
-        confirmed = str(p["confirmed_threats"])
-        print("  " + protocol + risk + total + confirmed)
+        very_high_advisory = str(
+            p.get("very_high_advisory", p.get("confirmed_threats", 0))
+        )
+        print("  " + protocol + risk + total + very_high_advisory)
 
 def print_prediction(prediction):
     if not prediction:

@@ -3,7 +3,7 @@ import pathlib
 from datetime import datetime, timezone
 from collections import defaultdict
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 
 SEVERITY_SCORE = {"LOW": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
 
@@ -66,7 +66,7 @@ def build_profiles():
     profiles = defaultdict(lambda: {
         "protocol": "",
         "total_threats": 0,
-        "confirmed_threats": 0,
+        "very_high_advisory": 0,
         "high_risk": 0,
         "severity_counts": {"LOW": 0, "MEDIUM": 0, "HIGH": 0, "CRITICAL": 0},
         "threat_types": set(),
@@ -99,8 +99,8 @@ def build_profiles():
         p["severity_counts"][severity] = p["severity_counts"].get(severity, 0) + 1
         p["threat_types"].add(analysis.get("threat_type", "UNKNOWN"))
 
-        if label == "CONFIRMED_THREAT":
-            p["confirmed_threats"] += 1
+        if label in {"VERY_HIGH_ADVISORY", "CONFIRMED_THREAT"}:
+            p["very_high_advisory"] += 1
         elif label == "HIGH_RISK":
             p["high_risk"] += 1
 
@@ -117,7 +117,11 @@ def build_profiles():
 
     for protocol, p in profiles.items():
         p["threat_types"] = list(p["threat_types"])
-        score = (p["confirmed_threats"] * 30) + (p["high_risk"] * 15) + (p["total_threats"] * 5)
+        score = (
+            (p["very_high_advisory"] * 30)
+            + (p["high_risk"] * 15)
+            + (p["total_threats"] * 5)
+        )
         if score >= 60:
             p["risk_rating"] = "CRITICAL"
         elif score >= 30:
@@ -136,9 +140,12 @@ def build_profiles():
 
     for p in sorted_profiles:
         print(f"Protocol:         {p['protocol']}")
-        print(f"Risk Rating:      {p['risk_rating']}")
+        print(f"Advisory risk:    {p['risk_rating']}")
         print(f"Total Threats:    {p['total_threats']}")
-        print(f"Confirmed:        {p['confirmed_threats']} | High Risk: {p['high_risk']}")
+        print(
+            f"Very high advisory: {p['very_high_advisory']} | "
+            f"High risk: {p['high_risk']}"
+        )
         print(f"Severity:         HIGH={p['severity_counts'].get('HIGH',0)} MEDIUM={p['severity_counts'].get('MEDIUM',0)} CRITICAL={p['severity_counts'].get('CRITICAL',0)}")
         print(f"Max Rep Score:    {p['max_reputation_score']}")
         print(f"Domains flagged:  {len(p['domains'])}")

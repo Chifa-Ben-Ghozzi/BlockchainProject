@@ -1,70 +1,112 @@
 {
-  "Google/Gmail": {
-    "protocol": "Google/Gmail",
-    "total_threats": 3,
-    "confirmed_threats": 1,
-    "high_risk": 2,
+  "Generic Cryptocurrency/Wallet ": {
+    "protocol": "Generic Cryptocurrency/Wallet ",
+    "total_threats": 1,
+    "confirmed_threats": 0,
+    "high_risk": 0,
+    "severity_counts": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 1,
+      "CRITICAL": 0
+    },
+    "threat_types": [
+      "PHISHING"
+    ],
+    "domains": [
+      "signin.broker"
+    ],
+    "first_seen": "2026-12-17T17:53:40.673273+00:00",
+    "last_seen": "2026-12-17T17:53:40.673273+00:00",
+    "max_reputation_score": 30.0,
+    "risk_rating": "LOW"
+  },
+  "MetaMask": {
+    "protocol": "MetaMask",
+    "total_threats": 1,
+    "confirmed_threats": 0,
+    "high_risk": 0,
+    "severity_counts": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 1,
+      "CRITICAL": 0
+    },
+    "threat_types": [
+      "PHISHING"
+    ],
+    "domains": [
+      "wwwhg1717.com"
+    ],
+    "first_seen": "2026-12-17T17:53:44.574310+00:00",
+    "last_seen": "2026-12-17T17:53:44.574310+00:00",
+    "max_reputation_score": 30.0,
+    "risk_rating": "LOW"
+  },
+  "Microsoft 365": {
+    "protocol": "Microsoft 365",
+    "total_threats": 1,
+    "confirmed_threats": 0,
+    "high_risk": 0,
+    "severity_counts": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 1,
+      "CRITICAL": 0
+    },
+    "threat_types": [
+      "PHISHING"
+    ],
+    "domains": [
+      "m365-uni-jena.de"
+    ],
+    "first_seen": "2026-12-17T17:53:48.837131+00:00",
+    "last_seen": "2026-12-17T17:53:48.837131+00:00",
+    "max_reputation_score": 30.0,
+    "risk_rating": "LOW"
+  },
+  "Whatsapp": {
+    "protocol": "Whatsapp",
+    "total_threats": 1,
+    "confirmed_threats": 0,
+    "high_risk": 0,
     "severity_counts": {
       "LOW": 0,
       "MEDIUM": 1,
-      "HIGH": 2,
+      "HIGH": 0,
       "CRITICAL": 0
     },
     "threat_types": [
       "PHISHING"
     ],
     "domains": [
-      "live-join-gooqle-meet.4-c4.com",
-      "ecortbabylon.site",
-      "livemeetcall.xyz"
+      "whatsapp.my.canvasite.cn"
     ],
-    "first_seen": "2026-05-21T00:28:52.349849+00:00",
-    "last_seen": "2026-05-21T00:28:58.258014+00:00",
-    "max_reputation_score": 306.0,
-    "risk_rating": "CRITICAL"
+    "first_seen": "2026-12-17T17:53:52.292748+00:00",
+    "last_seen": "2026-12-17T17:53:52.292748+00:00",
+    "max_reputation_score": 25.0,
+    "risk_rating": "LOW"
   },
-  "Babylon Chain": {
-    "protocol": "Babylon Chain",
+  "Shopee": {
+    "protocol": "Shopee",
     "total_threats": 1,
-    "confirmed_threats": 1,
+    "confirmed_threats": 0,
     "high_risk": 0,
     "severity_counts": {
       "LOW": 0,
-      "MEDIUM": 0,
-      "HIGH": 1,
+      "MEDIUM": 1,
+      "HIGH": 0,
       "CRITICAL": 0
     },
     "threat_types": [
       "PHISHING"
     ],
     "domains": [
-      "ecortbabylon.site"
+      "undianshopee2024.blogspot.com"
     ],
-    "first_seen": "2026-05-21T00:29:00.385766+00:00",
-    "last_seen": "2026-05-21T00:29:00.385766+00:00",
-    "max_reputation_score": 306.0,
-    "risk_rating": "HIGH"
-  },
-  "Ledger": {
-    "protocol": "Ledger",
-    "total_threats": 1,
-    "confirmed_threats": 1,
-    "high_risk": 0,
-    "severity_counts": {
-      "LOW": 0,
-      "MEDIUM": 0,
-      "HIGH": 1,
-      "CRITICAL": 0
-    },
-    "threat_types": [
-      "PHISHING"
-    ],
-    "domains": [
-      "ecortbabylon.site"
-    ],
-    "first_seen": "2026-05-21T00:29:04.383482+00:00",
-    "last_seen": "2026-05-21T00:29:04.383482+00:00",
-    "max_reputation_score": 306.0,
-    "risk_rating": "HIGH"
+    "first_seen": "2026-12-17T17:53:57.966435+00:00",
+    "last_seen": "2026-12-17T17:53:57.966435+00:00",
+    "max_reputation_score": 25.0,
+    "risk_rating": "LOW"
   }
 }

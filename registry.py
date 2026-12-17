@@ -3,7 +3,7 @@ import pathlib
 from datetime import datetime, timezone
 from eth_hash.auto import keccak
 
-BASE = pathlib.Path("/home/james-warren/Projects/Vektasafe Projects/octio")
+BASE = pathlib.Path(__file__).resolve().parent
 
 class ThreatRegistry:
     def __init__(self):
@@ -23,11 +23,11 @@ class ThreatRegistry:
             "target": analysis["target"],
             "reasoning": analysis["reasoning"],
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "status": "VALIDATED"
+            "status": "ADVISORY_ONLY"
         }
 
         self.indicators[target_hash] = indicator
-        print(f"  Submitted indicator #{indicator['id']} -- {target_hash[:16]}...")
+        print(f"  Recorded advisory #{indicator['id']} -- {target_hash[:16]}...")
         return indicator
 
     def is_flagged(self, url):
@@ -64,8 +64,8 @@ def load_and_register():
     with open(BASE / "indicators.json") as f:
         indicators = json.load(f)
 
-    print("\n=== OCTIO On-Chain Registry (Simulation) ===")
-    print("Submitting validated indicators...\n")
+    print("\n=== OCTIO Local Advisory Registry (Simulation) ===")
+    print("Recording AI-generated advisory indicators only...\n")
 
     for item in indicators:
         if item["gemma_analysis"]["is_threat"]:
@@ -83,10 +83,10 @@ def load_and_register():
     for url in test_queries:
         flagged, severity, threat_type = registry.is_flagged(url)
         if flagged:
-            print(f"FLAGGED: {url}")
+            print(f"LOCAL ADVISORY MATCH: {url}")
             print(f"  Severity: {severity} | Type: {threat_type}")
         else:
-            print(f"CLEAN: {url}")
+            print(f"NO LOCAL ADVISORY: {url}")
 
     registry.save(BASE / "registry.json")
     return registry

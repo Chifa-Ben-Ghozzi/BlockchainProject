@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-05-18T14:00:38.441139",
-  "indicators_analysed": 2,
+  "timestamp": "2026-12-17T18:46:31.902087",
+  "indicators_analysed": 5,
   "incidents_compared": 5,
   "correlation_results": {
     "high_correlation_incidents": [
@@ -8,19 +8,20 @@
       "Curve Finance DNS Hijack",
       "MyEtherWallet BGP Hijack"
     ],
-    "primary_attack_pattern": "Phishing attacks leveraging deceptive URLs and mimicking legitimate services to steal user credentials (seed phrases, private keys, or Web2 account access leading to crypto assets). This also encompasses attacks that compromise routing infrastructure or rely on domain-based deception.",
+    "primary_attack_pattern": "Phishing campaigns leveraging domain mimicry and social engineering to steal user credentials, with a potential escalation path into supply chain compromise or routing attacks. The similarity to historical incidents points to actors attempting to gain access to wallets and DeFi platforms through deceptive means.",
     "risk_to_defi": "CRITICAL",
     "affected_platforms": [
-      "Ref Finance",
-      "All DeFi platforms with web-based interfaces",
-      "Platforms integrating with Apple iCloud or similar services"
+      "MetaMask",
+      "VIA Alliance (and potentially associated services)",
+      "Any platform reliant on user-initiated transactions (e.g. DEXs, Lending Protocols)",
+      "Platforms with broad user bases commonly targeted by social engineering (e.g., Uniswap, AAVE, Compound)"
     ],
     "recommended_actions": [
-      "Implement robust phishing detection and warning systems on frontends, prioritizing the blocking of visually similar domain names (typosquatting).",
-      "Educate users about the risks of phishing attacks and how to identify malicious URLs and websites, emphasizing verification of domain names and use of hardware wallets.",
-      "Enhance monitoring of DNS records and routing infrastructure for anomalies and potential hijacking attempts, utilizing real-time threat intelligence feeds."
+      "Implement enhanced phishing detection and warning mechanisms on frontends, particularly for user inputs like seed phrases and private keys.",
+      "Reinforce user education regarding phishing tactics, focusing on identifying suspicious URLs, verifying domain authenticity, and reporting malicious sites.",
+      "Increase monitoring for BGP anomalies, DNS hijacking attempts, and suspicious domain registrations related to key Web3 services and popular protocols."
     ],
-    "analyst_summary": "Current indicators demonstrate a high probability of ongoing phishing campaigns targeting cryptocurrency users, mirroring the tactics used in past high-value attacks like Ronin and Curve.  The current threat landscape suggests a critical risk to DeFi protocols, particularly those reliant on web-based interfaces and user trust. Immediate action is required to mitigate potential credential compromise and financial losses."
+    "analyst_summary": "The current threat landscape is dominated by highly sophisticated phishing attacks directly targeting users of popular Web3 tools like MetaMask and imitating trusted brands. These attacks closely mirror patterns observed in previous large-scale incidents, indicating a critical risk to DeFi protocols due to potential credential theft or redirection of transactions."
   },
   "documented_incidents": [
     {

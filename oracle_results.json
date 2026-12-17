@@ -7,9 +7,9 @@
     "gemma_assessment": {
       "risk_level": "SUSPICIOUS",
       "recommendation": "CAUTION",
-      "reasoning": "The domain 'dpdlocoqu.cyou' uses a rarely seen top-level domain (.cyou) and a nonsensical subdomain, suggesting potential malicious intent or a newly created, unverified site."
+      "reasoning": "The domain 'dpdlocoqu.cyou' uses a relatively uncommon top-level domain (.cyou) and appears randomly generated, raising concerns about potential phishing or malicious intent."
     },
-    "timestamp": "2026-05-18T15:57:41.827620+00:00"
+    "timestamp": "2026-12-17T18:36:21.341924+00:00"
   },
   {
     "target": "https://uniswap.org",
@@ -19,9 +19,9 @@
     "gemma_assessment": {
       "risk_level": "SAFE",
       "recommendation": "PROCEED",
-      "reasoning": "uniswap.org is the official website for the well-established Uniswap decentralized exchange, and presents a low inherent risk."
+      "reasoning": "uniswap.org is the official website for the widely-used and audited Uniswap DEX, posing a very low inherent risk based on domain alone."
     },
-    "timestamp": "2026-05-18T15:57:47.485977+00:00"
+    "timestamp": "2026-12-17T18:36:23.467776+00:00"
   },
   {
     "target": "http://metamask-security-alert.com/connect",
@@ -31,9 +31,9 @@
     "gemma_assessment": {
       "risk_level": "SUSPICIOUS",
       "recommendation": "CAUTION",
-      "reasoning": "The domain name \"metamask-security-alert.com\" strongly mimics a legitimate MetaMask security notification, likely intended for phishing or scam activity."
+      "reasoning": "The domain name \"metamask-security-alert.com\" is designed to mimic legitimate MetaMask communications, likely for phishing or scam purposes."
     },
-    "timestamp": "2026-05-18T15:57:51.462287+00:00"
+    "timestamp": "2026-12-17T18:36:26.404255+00:00"
   },
   {
     "target": "https://aave.com",
@@ -45,7 +45,7 @@
       "recommendation": "PROCEED",
       "reasoning": "Aave is a well-established and audited DeFi lending protocol with a strong security track record."
     },
-    "timestamp": "2026-05-18T15:57:57.209635+00:00"
+    "timestamp": "2026-12-17T18:36:27.751246+00:00"
   },
   {
     "target": "http://instagram.com.universal-api.org/",
@@ -55,8 +55,8 @@
     "gemma_assessment": {
       "risk_level": "SUSPICIOUS",
       "recommendation": "CAUTION",
-      "reasoning": "The domain utilizes 'universal-api.org' which suggests a broad scope and potential for unexpected functionality, coupled with 'instagram.com' implying a reliance on a social media platform, introducing external dependencies and potential for data manipulation."
+      "reasoning": "The domain uses 'universal-api.org' which is a broad and potentially misleading term often used to mask the true purpose of a smart contract interaction, and interacting with an Instagram API via DeFi is highly unusual."
     },
-    "timestamp": "2026-05-18T15:58:00.390314+00:00"
+    "timestamp": "2026-12-17T18:36:31.079617+00:00"
   }
 ]
