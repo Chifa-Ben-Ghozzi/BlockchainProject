@@ -117,6 +117,9 @@ explicitement autorisé.**
 
 ## Démonstration: un rapporteur et trois validateurs
 
+Le guide pas-à-pas Windows, avec les explications et sorties attendues, se
+trouve dans [DEMONSTRATION.md](./DEMONSTRATION.md).
+
 Après déploiement, l’administrateur autorise trois comptes distincts. Dans
 PowerShell, définissez la clé privée du compte concerné avant chaque commande;
 ne mettez pas une vraie clé dans l’historique partagé d’un terminal. Chaque
