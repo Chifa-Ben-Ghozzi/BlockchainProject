@@ -168,3 +168,86 @@ sont conservés.
 
 Le dépôt fourni ne contient pas de fichier `LICENSE`; aucune licence distincte
 n’est ajoutée par cette adaptation.
+
+## Interface web
+
+L’interface française se trouve dans `frontend/`. Elle utilise Vite, React et
+ethers v6. Les pages de consultation lisent Sepolia directement avec le RPC;
+MetaMask n’est nécessaire que pour les actions qui envoient une transaction.
+Les clés privées, phrases de récupération et clés d’API ne sont jamais
+demandées par l’application.
+
+### Installation et configuration
+
+Installez d’abord les dépendances Hardhat à la racine, puis les dépendances
+frontend. Le script Node du frontend compile les contrats avec la configuration
+Hardhat du projet et copie uniquement leurs ABI depuis `artifacts/` au moment
+du démarrage, des tests ou du build.
+
+```powershell
+npm.cmd install
+Set-Location frontend
+npm.cmd install
+Copy-Item .env.example .env
+```
+
+Complétez `frontend/.env` avec les adresses des deux contrats déjà déployés et
+un RPC Sepolia:
+
+```dotenv
+VITE_THREAT_REGISTRY_ADDRESS="0x..."
+VITE_THREAT_VALIDATION_ADDRESS="0x..."
+VITE_SEPOLIA_RPC_URL="https://votre-fournisseur-rpc-sepolia"
+VITE_DEPLOY_BLOCK="12345678"
+```
+
+Remplacez `VITE_DEPLOY_BLOCK` par le numéro de bloc du déploiement du registre;
+les recherches d’événements commencent à ce bloc et sont découpées en plages
+pour respecter les limites des fournisseurs RPC. Ne partagez pas
+`frontend/.env` et ne le commitez pas.
+
+### Démarrer, tester et construire
+
+Depuis `frontend/`:
+
+```powershell
+npm.cmd run dev
+npm.cmd test
+npm.cmd run build
+```
+
+Connectez uniquement MetaMask pour signaler, confirmer ou administrer des
+validateurs. Si MetaMask n’est pas sur Sepolia, l’application propose le
+changement de réseau. Les pages de consultation, de liste et de vérification
+restent accessibles sans portefeuille connecté. L’application n’effectue
+aucune transaction automatiquement; chaque action doit être initiée puis
+signée par l’utilisateur.
+
+### Démonstration avec cinq comptes MetaMask
+
+Préparez cinq comptes Sepolia distincts et financez les comptes qui signeront
+avec de l’ETH Sepolia pour le gas:
+
+1. **Administrateur**: compte défini comme administrateur du contrat
+   `ThreatValidation`. Connectez-le, ouvrez le panneau administrateur et
+   autorisez les trois adresses de validation.
+2. **Étudiant rapporteur**: connectez ce compte et signalez
+   `https://portail-factice.universite.example/connexion`. Le domaine `.example`
+   est fictif et réservé à la documentation; ne le visitez pas.
+3. **Validateur 1**: basculez MetaMask vers cette adresse, ouvrez le panneau
+   validateur et confirmez le rapport.
+4. **Validateur 2 puis Validateur 3**: répétez avec chacun des comptes
+   distincts. Le rapport passe en examen à la première confirmation, puis le
+   statut devient « Phishing confirmé » lorsque le seuil configuré est atteint
+   (trois par défaut).
+5. **Vérification**: ouvrez « Vérifier une URL », collez la même adresse et
+   consultez le verdict on-chain. Cette page fonctionne sans connecter de
+   portefeuille et affiche un avertissement fort après confirmation.
+
+La page « Mode démonstration » suit ces cinq étapes en lisant l’état on-chain et
+indique l’adresse MetaMask à utiliser pour l’étape suivante. Le rapporteur ne
+peut jamais confirmer son propre signalement; l’administrateur ne peut pas
+confirmer seul un rapport.
+
+L’interface web conserve l’attribution d’origine à James Kabingu et OCTIO ainsi
+que la notice MIT ci-dessus. Aucun fichier `LICENSE` distinct n’est ajouté.

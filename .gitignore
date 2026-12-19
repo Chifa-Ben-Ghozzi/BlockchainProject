@@ -15,3 +15,11 @@ artifacts/
 cache/
 coverage/
 __pycache__/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+frontend/src/generated/
